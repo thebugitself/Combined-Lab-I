@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ID-Networkers | Combined Lab 1{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    matrix:  { DEFAULT: '#00ff41', dim: '#00b330', bright: '#66ff8c' },
+                    term:    { DEFAULT: '#0a0a0a', light: '#121212', lighter: '#1a1a1a' },
+                },
+                fontFamily: {
+                    mono: ['"Share Tech Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                },
+            }
+        }
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        /* ── Scanlines ─────────────────────────────────────────── */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 65, 0.012) 2px,
+                rgba(0, 255, 65, 0.012) 4px
+            );
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ── Glow helpers ──────────────────────────────────────── */
+        .glow       { text-shadow: 0 0 8px rgba(0,255,65,.55), 0 0 25px rgba(0,255,65,.25); }
+        .glow-sm    { text-shadow: 0 0 4px rgba(0,255,65,.35); }
+        .glow-box   { box-shadow: 0 0 12px rgba(0,255,65,.12), inset 0 0 12px rgba(0,255,65,.04); }
+
+        /* ── Sketch / hand-drawn borders ───────────────────────── */
+        .sketch       { border: 1.5px dashed rgba(0,255,65,.35); }
+        .sketch-solid { border: 1px solid rgba(0,255,65,.2); }
+
+        /* ── Blink cursor ──────────────────────────────────────── */
+        @keyframes blink { 50% { opacity: 0; } }
+        .blink { animation: blink 1s step-end infinite; }
+
+        /* ── Focus rings ───────────────────────────────────────── */
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 1px #00ff41, 0 0 14px rgba(0,255,65,.18);
+        }
+
+        /* ── Custom scrollbar ──────────────────────────────────── */
+        ::-webkit-scrollbar       { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #00ff41; border-radius: 3px; }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body class="bg-term text-gray-400 font-mono min-h-screen antialiased">
+    {% block body %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Phase 2: LDAP Injection | ID-Networkers{% endblock %}
+
+{% block body %}
+<div class="min-h-screen p-4 md:p-8">
+<div class="max-w-2xl mx-auto">
+
+    <!-- ── Header ────────────────────────────────────────── -->
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <p class="text-[11px] text-gray-700 tracking-widest mb-1">ID-NETWORKERS // LAB 01</p>
+            <h1 class="text-xl md:text-2xl text-matrix glow tracking-wide">
+                Phase 2 &mdash; Secure Internal Login
+            </h1>
+        </div>
+        <span class="text-[11px] sketch px-2.5 py-1 text-matrix/50 tracking-widest rounded">
+            STEP 2 / 2
+        </span>
+    </div>
+
+    <!-- ── Briefing ──────────────────────────────────────── -->
+    <div class="sketch-solid rounded p-5 mb-8 bg-term-light">
+        <p class="text-[11px] text-matrix/50 tracking-widest mb-2">
+            ┌─ BRIEFING ──────────────────────────────────────────────────────────┐
+        </p>
+        <p class="text-sm text-gray-400 leading-relaxed">
+            This portal authenticates against the organisation's
+            <span class="text-gray-300">internal LDAP directory</span>.
+            Use the intelligence gathered in Phase 1 to gain access.
+        </p>
+        <p class="text-sm text-yellow-500/80 mt-2">
+            ⚠ Objective: Bypass authentication and retrieve the
+            <span class="text-yellow-400">flag</span> from the admin account.
+        </p>
+        <p class="text-[11px] text-matrix/50 tracking-widest mt-2">
+            └──────────────────────────────────────────────────────────────────────┘
+        </p>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!--  SUCCESS STATE                                      -->
+    <!-- ════════════════════════════════════════════════════ -->
+    {% if success %}
+    <div class="sketch rounded-lg overflow-hidden glow-box mb-8">
+
+        <!-- Banner -->
+        <div class="bg-matrix/10 px-5 py-3 border-b border-matrix/20 flex items-center gap-3">
+            <span class="text-matrix glow text-sm tracking-[.25em] font-bold">
+                ▓▓▓ ACCESS GRANTED ▓▓▓
+            </span>
+        </div>
+
+        <!-- Profile data -->
+        <div class="p-6 bg-term space-y-3">
+            <div class="grid grid-cols-[110px_1fr] gap-y-3 gap-x-4 text-sm">
+                <span class="text-matrix/50 tracking-wider text-xs self-center">UID</span>
+                <span class="text-gray-300">{{ user_data.uid }}</span>
+
+                <span class="text-matrix/50 tracking-wider text-xs self-center">NAME</span>
+                <span class="text-gray-300">{{ user_data.cn }}</span>
+
+                <span class="text-matrix/50 tracking-wider text-xs self-center">EMAIL</span>
+                <span class="text-gray-300">{{ user_data.mail }}</span>
+
+                <span class="text-matrix/50 tracking-wider text-xs self-center">TITLE</span>
+                <span class="text-gray-300">{{ user_data.title }}</span>
+
+                <!-- Flag row — highlighted -->
+                <span class="text-matrix/50 tracking-wider text-xs self-center">DESC</span>
+                <span class="text-yellow-400 glow font-bold text-base break-all">
+                    {{ user_data.description }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-term-lighter px-5 py-3 border-t border-matrix/15 text-center">
+            <p class="text-matrix/60 text-xs tracking-widest">
+                ✓ CHALLENGE COMPLETE — The flag is in the description field above.
+            </p>
+        </div>
+
+    </div>
+
+    {% else %}
+    <!-- ════════════════════════════════════════════════════ -->
+    <!--  LOGIN FORM                                         -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <div class="sketch-solid rounded-lg overflow-hidden">
+
+        <!-- Form header -->
+        <div class="bg-term-lighter px-4 py-2.5 border-b border-matrix/10 flex items-center gap-2">
+            <span class="text-matrix/30 text-xs">&#x1f512;</span>
+            <span class="text-[11px] text-gray-600 tracking-widest">LDAP AUTHENTICATION PORTAL</span>
+        </div>
+
+        <form action="/phase2/login" method="post" class="p-6 md:p-8 space-y-6 bg-term">
+
+            <!-- Error -->
+            {% if error %}
+            <div class="p-3.5 bg-red-950/30 border border-red-500/25 rounded">
+                <pre class="text-red-400/80 text-sm whitespace-pre-wrap break-all">{{ error }}</pre>
+            </div>
+            {% endif %}
+
+            <!-- Username -->
+            <div>
+                <label class="block text-[11px] text-matrix/50 mb-2 tracking-[.2em]">USERNAME (UID)</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter UID…"
+                    autocomplete="off"
+                    class="w-full bg-term-lighter text-gray-300 px-4 py-3 sketch-solid rounded
+                           text-sm placeholder:text-gray-700 focus:border-matrix transition-colors"
+                >
+            </div>
+
+            <!-- Access Code -->
+            <div>
+                <label class="block text-[11px] text-matrix/50 mb-2 tracking-[.2em]">ACCESS CODE</label>
+                <input
+                    type="text"
+                    name="accesscode"
+                    placeholder="Enter access code…"
+                    autocomplete="off"
+                    class="w-full bg-term-lighter text-gray-300 px-4 py-3 sketch-solid rounded
+                           text-sm placeholder:text-gray-700 focus:border-matrix transition-colors"
+                >
+            </div>
+
+            <!-- Submit -->
+            <button
+                type="submit"
+                class="w-full sketch py-3 text-matrix text-sm tracking-[.25em]
+                       hover:bg-matrix/10 transition-all rounded"
+            >
+                AUTHENTICATE
+            </button>
+
+        </form>
+    </div>
+    {% endif %}
+
+    <!-- ── Navigation ────────────────────────────────────── -->
+    <div class="mt-10 flex justify-between items-center text-sm">
+        <a href="/phase1" class="text-gray-600 hover:text-gray-400 transition-colors">
+            ← Back to Phase 1
+        </a>
+        <a href="/" class="text-gray-600 hover:text-gray-400 transition-colors">
+            Hub
+        </a>
+    </div>
+
+</div>
+</div>
+{% endblock %}

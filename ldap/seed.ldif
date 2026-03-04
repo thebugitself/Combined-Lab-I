@@ -1,0 +1,45 @@
+dn: ou=people,dc=idnetworkers,dc=lab
+objectClass: organizationalUnit
+ou: people
+description: ID-Networkers staff directory
+
+dn: uid=john.doe,ou=people,dc=idnetworkers,dc=lab
+objectClass: inetOrgPerson
+uid: john.doe
+cn: John Doe
+sn: Doe
+mail: john.doe@idnetworkers.lab
+roomNumber: 4521
+description: Regular staff member
+userPassword: john123
+
+dn: uid=jane.smith,ou=people,dc=idnetworkers,dc=lab
+objectClass: inetOrgPerson
+uid: jane.smith
+cn: Jane Smith
+sn: Smith
+mail: jane.smith@idnetworkers.lab
+roomNumber: 3310
+description: Regular staff member
+userPassword: jane456
+
+dn: uid=bob.wilson,ou=people,dc=idnetworkers,dc=lab
+objectClass: inetOrgPerson
+uid: bob.wilson
+cn: Bob Wilson
+sn: Wilson
+mail: bob.wilson@idnetworkers.lab
+roomNumber: 2205
+description: Regular staff member
+userPassword: bob789
+
+dn: uid=svc_admin,ou=people,dc=idnetworkers,dc=lab
+objectClass: inetOrgPerson
+uid: svc_admin
+cn: LDAP Service Admin
+sn: Admin
+mail: svc_admin@idnetworkers.lab
+roomNumber: 9001
+description: FLAG{ch41n3d_4tt4ck_sqlx_2_ld4p_pwn3d}
+title: System Administrator
+userPassword: K#9$mPx!vR2wL@7q

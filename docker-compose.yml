@@ -1,0 +1,58 @@
+services:
+  web:
+    build: .
+    container_name: idnw-lab01-web
+    ports:
+      - "8080:8000"
+    depends_on:
+      openldap:
+        condition: service_healthy
+    environment:
+      - LDAP_HOST=openldap
+      - LDAP_PORT=389
+      - LDAP_BIND_DN=cn=admin,dc=idnetworkers,dc=lab
+      - LDAP_BIND_PASSWORD=adminpassword
+    networks:
+      - lab-network
+    restart: unless-stopped
+
+  openldap:
+    image: osixia/openldap:1.5.0
+    container_name: idnw-lab01-ldap
+    environment:
+      LDAP_ORGANISATION: "ID-Networkers"
+      LDAP_DOMAIN: "idnetworkers.lab"
+      LDAP_ADMIN_PASSWORD: "adminpassword"
+      LDAP_READONLY_USER: "true"
+      LDAP_READONLY_USER_USERNAME: "readonly"
+      LDAP_READONLY_USER_PASSWORD: "readonlypass"
+    volumes:
+      - ./ldap/seed.ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom/50-seed.ldif
+    command: --copy-service
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "ldapsearch",
+          "-x",
+          "-H",
+          "ldap://localhost:389",
+          "-b",
+          "dc=idnetworkers,dc=lab",
+          "-D",
+          "cn=admin,dc=idnetworkers,dc=lab",
+          "-w",
+          "adminpassword",
+          "(objectClass=organization)",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      - lab-network
+    # NOTE: No ports exposed to host — LDAP is only reachable via the web container
+
+networks:
+  lab-network:
+    driver: bridge

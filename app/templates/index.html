@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}ID-Networkers | Combined Lab 1{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full">
+
+        <!-- ── Terminal window ──────────────────────────────── -->
+        <div class="sketch rounded-lg overflow-hidden glow-box">
+
+            <!-- Title bar -->
+            <div class="flex items-center gap-2 px-4 py-2 bg-term-lighter border-b border-matrix/15">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500/70"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/70"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500/70"></span>
+                <span class="ml-4 text-[11px] text-gray-600 tracking-wide">root@idnw-lab01:~</span>
+            </div>
+
+            <!-- Content -->
+            <div class="px-8 py-10 md:px-14 md:py-14 text-center bg-term">
+
+                <!-- Branding -->
+                <p class="text-matrix/50 text-xs tracking-[.35em] mb-6">// TRAINING MODULE</p>
+
+                <h1 class="text-3xl md:text-5xl text-matrix glow font-bold tracking-[.15em] mb-1">
+                    ID-NETWORKERS
+                </h1>
+                <h2 class="text-lg md:text-2xl text-matrix-dim tracking-[.3em] mb-10">
+                    COMBINED LAB <span class="text-white/60">//</span> 01
+                </h2>
+
+                <!-- Attack chain outline -->
+                <div class="text-left max-w-xs mx-auto mb-12 space-y-2.5 text-sm">
+                    <p class="text-gray-600 text-xs tracking-widest">─── ATTACK CHAIN ───────────────</p>
+                    <p>
+                        <span class="text-matrix glow-sm">►</span>
+                        <span class="text-gray-300 ml-2">Phase 1 :</span>
+                        <span class="text-gray-500 ml-1">SQL Injection</span>
+                        <span class="text-gray-700 ml-1 text-xs">(Recon)</span>
+                    </p>
+                    <p>
+                        <span class="text-matrix glow-sm">►</span>
+                        <span class="text-gray-300 ml-2">Phase 2 :</span>
+                        <span class="text-gray-500 ml-1">LDAP Injection</span>
+                        <span class="text-gray-700 ml-1 text-xs">(Exploit)</span>
+                    </p>
+                    <p class="text-gray-600 text-xs tracking-widest">────────────────────────────────</p>
+                </div>
+
+                <!-- CTA -->
+                <a href="/phase1"
+                   class="inline-block sketch px-10 py-3.5 text-matrix tracking-[.25em] text-sm
+                          hover:bg-matrix/10 hover:shadow-[0_0_25px_rgba(0,255,65,.18)]
+                          transition-all duration-300 rounded">
+                    [ ENTER LAB ]
+                </a>
+
+                <p class="text-gray-700 text-xs mt-10">
+                    <span class="blink text-matrix/40">█</span>
+                    <span class="ml-1">Authorized personnel only</span>
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-[10px] text-gray-800 mt-6 tracking-widest">
+            ID-NETWORKERS &middot; SECURITY TRAINING PLATFORM
+        </p>
+
+    </div>
+</div>
+{% endblock %}

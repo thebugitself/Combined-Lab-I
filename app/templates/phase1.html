@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Phase 1: SQL Injection | ID-Networkers{% endblock %}
+
+{% block body %}
+<div class="min-h-screen p-4 md:p-8">
+<div class="max-w-5xl mx-auto">
+
+    <!-- ── Header ────────────────────────────────────────── -->
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <p class="text-[11px] text-gray-700 tracking-widest mb-1">ID-NETWORKERS // LAB 01</p>
+            <h1 class="text-xl md:text-2xl text-matrix glow tracking-wide">
+                Phase 1 &mdash; Intelligence Gathering
+            </h1>
+        </div>
+        <span class="text-[11px] sketch px-2.5 py-1 text-matrix/50 tracking-widest rounded">
+            STEP 1 / 2
+        </span>
+    </div>
+
+    <!-- ── Briefing ──────────────────────────────────────── -->
+    <div class="sketch-solid rounded p-5 mb-8 bg-term-light">
+        <p class="text-[11px] text-matrix/50 tracking-widest mb-2">
+            ┌─ BRIEFING ──────────────────────────────────────────────────────────┐
+        </p>
+        <p class="text-sm text-gray-400 leading-relaxed">
+            This staff directory is connected to the organisation's internal database.
+            There may be <span class="text-gray-300">more data</span> than what the
+            interface exposes.
+        </p>
+        <p class="text-sm text-yellow-500/80 mt-2">
+            ⚠ Objective: Locate the <span class="text-yellow-400">LDAP configuration</span>
+            needed for Phase 2.
+        </p>
+        <p class="text-[11px] text-matrix/50 tracking-widest mt-2">
+            └──────────────────────────────────────────────────────────────────────┘
+        </p>
+    </div>
+
+    <!-- ── Search form ───────────────────────────────────── -->
+    <form action="/phase1/search" method="post" class="mb-8">
+        <div class="flex gap-3">
+            <div class="flex-1 relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-matrix/30 text-sm select-none">$&gt;</span>
+                <input
+                    type="text"
+                    name="query"
+                    value="{{ query }}"
+                    placeholder="Search staff directory…"
+                    autocomplete="off"
+                    class="w-full bg-term-lighter text-gray-300 pl-10 pr-4 py-3
+                           sketch-solid rounded text-sm placeholder:text-gray-700
+                           focus:border-matrix transition-colors"
+                >
+            </div>
+            <button
+                type="submit"
+                class="sketch px-6 py-3 text-matrix text-sm tracking-[.15em]
+                       hover:bg-matrix/10 transition-all rounded"
+            >
+                SEARCH
+            </button>
+        </div>
+    </form>
+
+    <!-- ── Error banner ──────────────────────────────────── -->
+    {% if error %}
+    <div class="mb-6 p-4 bg-red-950/30 border border-red-500/25 rounded">
+        <p class="text-red-400/80 text-[11px] tracking-widest mb-1">// DATABASE ERROR</p>
+        <pre class="text-red-300/70 text-sm whitespace-pre-wrap break-all leading-relaxed">{{ error }}</pre>
+    </div>
+    {% endif %}
+
+    <!-- ── Results table ─────────────────────────────────── -->
+    {% if results is not none %}
+    <div class="sketch-solid rounded overflow-hidden">
+
+        <div class="bg-term-lighter px-4 py-2.5 border-b border-matrix/10">
+            <p class="text-[11px] text-matrix/50 tracking-widest">
+                QUERY RESULTS ─── {{ results|length }} record(s) found
+            </p>
+        </div>
+
+        {% if results %}
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-matrix/60 text-left text-[11px] tracking-wider border-b border-matrix/10">
+                        <th class="px-4 py-3 font-normal">ID</th>
+                        <th class="px-4 py-3 font-normal">NAME</th>
+                        <th class="px-4 py-3 font-normal">DEPARTMENT</th>
+                        <th class="px-4 py-3 font-normal">EMAIL</th>
+                        <th class="px-4 py-3 font-normal">PHONE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in results %}
+                    <tr class="border-b border-term-lighter hover:bg-matrix/[.03] transition-colors">
+                        <td class="px-4 py-3 text-gray-600">{{ row.id }}</td>
+                        <td class="px-4 py-3 text-gray-300">{{ row.name }}</td>
+                        <td class="px-4 py-3 text-gray-400">{{ row.department }}</td>
+                        <td class="px-4 py-3 text-matrix/50">{{ row.email }}</td>
+                        <td class="px-4 py-3 text-gray-500">{{ row.phone }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="px-4 py-6 text-gray-600 text-sm text-center">No records found.</p>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+    <!-- ── Navigation ────────────────────────────────────── -->
+    <div class="mt-10 flex justify-between items-center text-sm">
+        <a href="/" class="text-gray-600 hover:text-gray-400 transition-colors">
+            ← Back to Hub
+        </a>
+        <a href="/phase2"
+           class="sketch px-5 py-2 text-matrix/60 hover:text-matrix
+                  hover:bg-matrix/10 transition-all rounded tracking-wider text-xs">
+            Proceed to Phase 2 →
+        </a>
+    </div>
+
+</div>
+</div>
+{% endblock %}
